@@ -1,0 +1,7 @@
+Flask
+requests
+nltk
+python-dotenv
+huggingface-hub[pillow]
+pillow
+gunicorn

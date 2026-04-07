@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pitch Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <p class="header-title">The Pitch Visualizer</p>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <span class="kicker">Narrative to visuals</span>
+                    <h1>Transform your pitch story into a visual sequence</h1>
+                    <p>Paste a short customer narrative and instantly generate storyboard panels with captions and engineered prompts.</p>
+                </div>
+                <div class="hero-badge-card">
+                    <p class="badge-label">Active style</p>
+                    <p class="badge-value">cinematic</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container content">
+            <form method="post" action="/generate" class="composer">
+                <div class="composer-head">
+                    <h2>Compose Story</h2>
+                    <p>Enter at least 3-5 sentences for best storyboard quality.</p>
+                    <p>Output may take more than 2 min.</p>
+                </div>
+
+                <label for="narrative">Narrative</label>
+                <textarea id="narrative" name="narrative" rows="8" required>{{ text or '' }}</textarea>
+
+                <label for="styleDisplay">Visual style</label>
+                <input id="styleDisplay" type="text" value="cinematic" readonly>
+                <input type="hidden" name="style" value="cinematic">
+
+                <button type="submit">Generate Storyboard</button>
+            </form>
+
+            {% if scenes %}
+            <section class="storyboard">
+                <div class="storyboard-head">
+                    <h2>Generated Storyboard</h2>
+                    <span class="count-pill">{{ scenes|length }} panels</span>
+                </div>
+                {% if generation_notice %}
+                <p class="notice">{{ generation_notice }}</p>
+                {% endif %}
+                <div class="grid">
+                    {% for scene in scenes %}
+                    <article class="panel">
+                        <img src="{{ url_for('static', filename=scene.image_path) }}" alt="Storyboard scene image">
+                        <div class="panel-meta">
+                            <h3>Scene {{ loop.index }}</h3>
+                        </div>
+                        <p><strong>Caption:</strong> {{ scene.caption }}</p>
+                        <details>
+                            <summary>Engineered prompt</summary>
+                            <p>{{ scene.prompt }}</p>
+                        </details>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-text">Pitch Visualizer</p>
+            <p class="footer-subtext">Built for fast sales storytelling with AI-generated storyboard panels.</p>
+        </div>
+    </footer>
+</body>
+</html>

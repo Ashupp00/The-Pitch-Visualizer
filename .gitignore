@@ -1,0 +1,13 @@
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# App runtime outputs
+static/generated/*
+!static/generated/.gitkeep
